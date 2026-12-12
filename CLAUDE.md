@@ -113,4 +113,9 @@ Bunlar ürünün temel vaadidir; hiçbir kod bunları çiğnememeli:
 
 ## Komutlar
 
-(Kurulum tamamlanınca doldurulacak: backend'i çalıştırma, frontend'i çalıştırma, testleri çalıştırma.)
+- Backend kurulumu: `cd backend; python -m venv .venv; .venv\Scripts\pip install -r requirements.txt; copy ..\.env.example .env`
+- Backend'i çalıştırma: `cd backend; .venv\Scripts\uvicorn app.main:app --reload` (API belgeleri: http://localhost:8000/docs)
+- Testler: `cd backend; .venv\Scripts\python -m pytest`
+- Frontend: `cd frontend; npm install; npm run dev` (http://localhost:5173), derleme kontrolü: `npm run build`
+- Sentetik örnek PDF'i yeniden üretme: `cd backend; .venv\Scripts\python tests\fixtures\make_sample_pdf.py`
+- LLM sağlayıcısı henüz seçilmedi: `.env` içinde `LLM_PROVIDER=fake` (gerçek API çağırmaz, boş sonuç döner).
